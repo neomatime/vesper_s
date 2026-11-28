@@ -35,5 +35,10 @@ Single source of truth: `packages/design-tokens/src/index.ts`.
 Wordmark lock-up: spaced "VESPER" + emerald square "S", optionally followed by
 "Mining Service Providers". Currently rendered in type (`Wordmark` in `@vesper-s/ui-web`).
 
-_To be specified:_ final vector logo files, app icons and splash artwork (the mobile app still
+Web icon (approved): the emerald V on a mineral-white rounded square —
+`public/assets/VESPER S Web Icon.webp`. `node scripts/generate-icons.mjs` produces the
+browser icon (512px), Apple touch icon (180px, opaque) and `favicon.ico` (16/32/48px) for
+the website and web app.
+
+_To be specified:_ final vector logo files, mobile app icon and splash artwork (the mobile app still
 uses Expo placeholder icons), typography decision — the website uses Figtree (light headings) to match the approved designs; the web app still uses Inter and should be aligned once the brand font is confirmed.

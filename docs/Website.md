@@ -57,7 +57,7 @@ Code: `apps/website` (Next.js App Router, Tailwind v4, Lucide). Design reference
 
 - Dedicated article thumbnails (existing site photography is used for now; the design's
   tablet-in-hand photo is not available).
-- Final logo files and favicon (wordmark is rendered in type; icon is an interim SVG).
+- Final vector logo files (the wordmark is rendered in type).
 
 ## 6. Motion and interaction system
 
