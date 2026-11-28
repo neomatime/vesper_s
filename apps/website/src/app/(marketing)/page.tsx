@@ -1,5 +1,5 @@
 import { CalendarCheck, FileText, UsersRound, Wrench } from 'lucide-react';
-import Image from 'next/image';
+import { DiagonalImage } from '@/components/marketing/DiagonalImage';
 import { PageContainer } from '@/components/layout/PageContainer';
 import { ButtonLink } from '@/components/marketing/ButtonLink';
 import { CTASection } from '@/components/marketing/CTASection';
@@ -67,37 +67,41 @@ export default function HomePage() {
         footnote={
           <CheckList items={['No credit card required', 'Full access', 'Set up in minutes']} />
         }
-        aside={<ProductMockup priority className="lg:translate-y-[12%]" />}
-        className="lg:min-h-[660px]"
+        aside={<ProductMockup priority />}
+        asideClassName="lg:bottom-[calc(var(--cw)*-0.0178)] lg:right-[var(--aside-right)] lg:w-[calc(var(--cw)*0.46)]"
+        titleSize={3.8}
+        titleWidth={41}
+        height={46}
+        imageWidth={64}
+        padTop={10.8}
       />
 
-      <section
-        aria-labelledby="benefits"
-        className="border-b border-border bg-surface pt-16 lg:pt-24"
-      >
+      <section aria-labelledby="benefits" className="bg-surface pt-12 lg:pt-[3vw]">
         <h2 id="benefits" className="sr-only">
           What VESPER S helps you do
         </h2>
-        <PageContainer className="grid gap-10 pb-16 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-border">
+        <PageContainer
+          data-reveal-stagger
+          className="grid gap-10 pb-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-border lg:pb-[3.5vw]"
+        >
           {benefits.map((benefit) => (
-            <FeatureCard key={benefit.title} {...benefit} className="lg:px-10" />
+            <FeatureCard key={benefit.title} {...benefit} className="lg:pl-[5.4vw] lg:pr-[2vw]" />
           ))}
         </PageContainer>
       </section>
 
       <section aria-labelledby="built-for" className="bg-mineral-50">
-        <div className="grid items-center lg:grid-cols-2">
-          <div className="relative aspect-[16/9] lg:aspect-auto lg:h-[340px]">
-            <Image
-              src={images.serviceVehicleDiagonal.src}
-              alt={images.serviceVehicleDiagonal.alt}
-              fill
-              placeholder="blur"
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover"
-            />
-          </div>
-          <div className="px-5 py-14 sm:px-8 lg:px-16">
+        <div className="grid items-center lg:grid-cols-[47.5%_1fr]">
+          <DiagonalImage
+            image={images.serviceVehicleDiagonal}
+            cutTop={92}
+            cutBottom={78}
+            band={8.5}
+            objectPosition="0% 60%"
+            sizes="(min-width: 1024px) 48vw, 100vw"
+            className="aspect-[16/7] lg:aspect-auto lg:h-[15.2vw]"
+          />
+          <div className="px-5 py-12 sm:px-8 lg:py-0 lg:pl-[4vw] lg:pr-[5vw]">
             <SectionHeading
               id="built-for"
               title="Built for mining service providers."
@@ -115,7 +119,7 @@ export default function HomePage() {
             title="Choose the plan that fits your business."
             align="center"
           />
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div data-reveal-stagger className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {pricingConfig.plans.map((plan) => (
               <PricingPreviewCard key={plan.id} plan={plan} />
             ))}

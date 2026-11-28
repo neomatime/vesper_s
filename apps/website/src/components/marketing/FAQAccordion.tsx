@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 /** Accessible accordion built on native <details>/<summary> — no client JavaScript. */
 export function FAQAccordion({ items }: { items: Array<{ question: string; answer: ReactNode }> }) {
   return (
-    <div className="flex flex-col gap-3">
+    <div data-reveal-stagger className="flex flex-col gap-3">
       {items.map((item) => (
         <details
           key={item.question}

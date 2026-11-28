@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { oauthStart, type AuthProvider } from '@/lib/auth-client';
 import { buttonClasses } from '../marketing/ButtonLink';
+import { Spinner } from '../motion/Spinner';
 import { FormStatus } from './FormField';
 
 function GoogleMark() {
@@ -42,12 +43,15 @@ function AppleMark() {
  */
 export function SocialAuthButtons({ mode }: { mode: 'sign-in' | 'sign-up' }) {
   const [message, setMessage] = useState<string | null>(null);
+  const [redirecting, setRedirecting] = useState<AuthProvider | null>(null);
   const verb = mode === 'sign-in' ? 'Continue' : 'Sign up';
 
   const start = (provider: AuthProvider) => {
     const result = oauthStart(provider);
-    if (result.ok) window.location.assign(result.redirectTo);
-    else setMessage(result.message);
+    if (result.ok) {
+      setRedirecting(provider);
+      window.location.assign(result.redirectTo);
+    } else setMessage(result.message);
   };
 
   const providers: Array<{ id: AuthProvider; label: string; mark: React.ReactNode }> = [
@@ -62,9 +66,11 @@ export function SocialAuthButtons({ mode }: { mode: 'sign-in' | 'sign-up' }) {
           key={provider.id}
           type="button"
           onClick={() => start(provider.id)}
+          disabled={redirecting !== null}
+          aria-busy={redirecting === provider.id}
           className={buttonClasses('secondary', 'lg', 'w-full border-charcoal-400 text-[0.95rem]')}
         >
-          {provider.mark}
+          {redirecting === provider.id ? <Spinner /> : provider.mark}
           {provider.label}
         </button>
       ))}

@@ -7,6 +7,7 @@ import { useState, type FormEvent } from 'react';
 import { routes } from '@/config/site';
 import { signIn } from '@/lib/auth-client';
 import { buttonClasses } from '../marketing/ButtonLink';
+import { Spinner } from '../motion/Spinner';
 import { FormField, FormStatus } from './FormField';
 import { Divider, SocialAuthButtons } from './SocialAuthButtons';
 
@@ -68,7 +69,13 @@ export function SignInForm() {
           disabled={pending}
           className={buttonClasses('primary', 'lg', 'w-full disabled:opacity-70')}
         >
-          {pending ? 'Signing in…' : 'Sign in'}
+          {pending ? (
+            <>
+              <Spinner /> Signing in…
+            </>
+          ) : (
+            'Sign in'
+          )}
         </button>
       </form>
       <Divider label="Or continue with" />

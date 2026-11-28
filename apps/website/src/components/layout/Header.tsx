@@ -28,8 +28,12 @@ export function Header() {
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <header className="absolute inset-x-0 top-0 z-40">
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
+    <header
+      data-site-header
+      className="absolute inset-x-0 top-0 z-40"
+      style={{ viewTransitionName: 'site-header' }}
+    >
+      <div className="mx-auto flex h-20 max-w-[1520px] items-center justify-between gap-6 px-5 sm:px-8 lg:px-[4.6vw]">
         <Logo />
 
         <nav aria-label="Main" className="hidden lg:block">
@@ -42,11 +46,11 @@ export function Header() {
                     href={item.href}
                     aria-current={active ? 'page' : undefined}
                     className={cx(
-                      'relative inline-block px-3 py-2 text-sm transition-colors',
-                      'after:absolute after:inset-x-3 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-brand-700 after:transition-transform',
+                      'relative inline-block px-3 py-2 text-sm transition-colors duration-[var(--dur-fast)]',
+                      'after:absolute after:inset-x-3 after:-bottom-1 after:h-0.5 after:origin-left after:rounded-full after:bg-brand-700 after:transition-transform after:duration-[var(--dur-standard)] after:ease-[var(--ease-out)]',
                       active
                         ? 'font-medium text-charcoal-900 after:scale-x-100'
-                        : 'text-charcoal-800 after:scale-x-0 hover:text-brand-700',
+                        : 'text-charcoal-800 after:scale-x-0 hover:text-brand-700 hover:after:scale-x-[0.35]',
                     )}
                   >
                     {item.label}
@@ -68,20 +72,39 @@ export function Header() {
 
         <button
           type="button"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-border bg-surface/90 text-charcoal-900 shadow-subtle lg:hidden"
+          className="relative inline-flex h-11 w-11 items-center justify-center rounded-md border border-border bg-surface/90 text-charcoal-900 shadow-subtle transition-[background-color,scale] duration-[var(--dur-fast)] hover:bg-surface active:scale-95 lg:hidden"
           aria-expanded={open}
           aria-controls={panelId}
           aria-label={open ? 'Close menu' : 'Open menu'}
           onClick={() => setOpen(!open)}
         >
-          {open ? <X aria-hidden size={20} /> : <Menu aria-hidden size={20} />}
+          <Menu
+            aria-hidden
+            size={20}
+            className={cx(
+              'absolute transition-[opacity,rotate] duration-[var(--dur-standard)] ease-[var(--ease-out)]',
+              open ? 'rotate-90 opacity-0' : 'opacity-100',
+            )}
+          />
+          <X
+            aria-hidden
+            size={20}
+            className={cx(
+              'absolute transition-[opacity,rotate] duration-[var(--dur-standard)] ease-[var(--ease-out)]',
+              open ? 'opacity-100' : '-rotate-90 opacity-0',
+            )}
+          />
         </button>
       </div>
 
       <div
         id={panelId}
-        hidden={!open}
-        className="mx-4 rounded-xl border border-border bg-surface p-4 shadow-floating lg:hidden"
+        inert={!open}
+        className={cx(
+          'mx-4 origin-top rounded-xl border border-border bg-surface p-4 shadow-floating lg:hidden',
+          'transition-[opacity,translate,visibility] duration-[var(--dur-standard)] ease-[var(--ease-out)]',
+          open ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-2 opacity-0',
+        )}
       >
         <nav aria-label="Mobile">
           <ul className="flex flex-col">
@@ -91,7 +114,7 @@ export function Header() {
                   href={item.href}
                   aria-current={isActive(item.href) ? 'page' : undefined}
                   className={cx(
-                    'block rounded-md px-3 py-3 text-base',
+                    'block rounded-md px-3 py-3 text-base transition-colors duration-[var(--dur-fast)]',
                     isActive(item.href)
                       ? 'bg-accent-surface font-medium text-brand-800'
                       : 'text-charcoal-900 hover:bg-surface-muted',

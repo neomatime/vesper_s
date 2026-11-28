@@ -3,44 +3,33 @@ import Image from 'next/image';
 import { images } from '@/lib/images';
 
 /**
- * Web + mobile product mockup: laptop with the phone overlapping its right edge.
- * `screen` chooses the laptop artwork.
+ * Approved VESPER S device mockups.
+ * - `web-and-mobile`: laptop (operations overview) with the mobile app beside it.
+ * - `laptop`: the web app on its own.
  */
 export function ProductMockup({
-  screen = 'dashboard',
-  showPhone = true,
+  variant = 'web-and-mobile',
   priority = false,
   className,
 }: {
-  screen?: 'dashboard' | 'workflow';
-  showPhone?: boolean;
+  variant?: 'web-and-mobile' | 'laptop';
   priority?: boolean;
   className?: string;
 }) {
-  const laptop =
-    screen === 'dashboard' ? images.mockupLaptopDashboard : images.mockupLaptopWorkflow;
+  const image =
+    variant === 'laptop' ? images.mockupLaptopOverview : images.mockupLaptopPhoneOverview;
   return (
-    <div className={cx('relative', showPhone && 'pr-[16%]', className)}>
-      <Image
-        src={laptop.src}
-        alt={laptop.alt}
-        priority={priority}
-        sizes="(min-width: 1024px) 40vw, 90vw"
-        className="h-auto w-full drop-shadow-[0_24px_40px_rgba(23,26,24,0.18)]"
-      />
-      {showPhone ? (
-        <Image
-          src={images.mockupPhoneJobs.src}
-          alt={images.mockupPhoneJobs.alt}
-          priority={priority}
-          sizes="(min-width: 1024px) 12vw, 26vw"
-          className="absolute bottom-[-2%] right-0 h-auto w-[27%] drop-shadow-[0_20px_30px_rgba(23,26,24,0.22)]"
-        />
-      ) : null}
-    </div>
+    <Image
+      src={image.src}
+      alt={image.alt}
+      priority={priority}
+      sizes="(min-width: 1024px) 45vw, 92vw"
+      className={cx('h-auto w-full', className)}
+    />
   );
 }
 
+/** Mobile app on its own. */
 export function PhoneMockup({ className }: { className?: string }) {
   return (
     <Image

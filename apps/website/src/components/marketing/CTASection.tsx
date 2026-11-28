@@ -26,7 +26,10 @@ export function CTASection({
         className="-z-10 object-cover object-right opacity-90"
       />
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-forest via-forest/85 to-forest/20" />
-      <PageContainer className="flex flex-col gap-8 py-14 md:flex-row md:items-center md:justify-between lg:py-16">
+      <PageContainer
+        data-reveal
+        className="flex flex-col gap-8 py-14 md:flex-row md:items-center md:justify-between lg:py-16"
+      >
         <div>
           <h2 id="closing-cta" className="text-3xl text-mineral-0 sm:text-[2.1rem]">
             {title}

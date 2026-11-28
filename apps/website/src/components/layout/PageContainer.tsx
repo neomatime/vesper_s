@@ -13,9 +13,15 @@ export function PageContainer({
   children: ReactNode;
   id?: string;
   'aria-labelledby'?: string;
+  'aria-label'?: string;
+  'data-reveal'?: boolean | string;
+  'data-reveal-stagger'?: boolean;
 }) {
   return (
-    <Tag className={cx('mx-auto w-full max-w-7xl px-5 sm:px-8', className)} {...rest}>
+    <Tag
+      className={cx('mx-auto w-full max-w-[1520px] px-5 sm:px-8 lg:px-[4.6vw]', className)}
+      {...rest}
+    >
       {children}
     </Tag>
   );

@@ -15,6 +15,7 @@ const websiteRoutes = [
   '/resources',
   '/sign-in',
   '/sign-up',
+  '/demo',
   '/legal/terms',
   '/legal/privacy',
 ];

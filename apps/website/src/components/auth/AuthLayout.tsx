@@ -2,18 +2,14 @@ import Image from 'next/image';
 import type { ReactNode } from 'react';
 import { images } from '@/lib/images';
 import { Logo } from '../layout/Logo';
-import { AuthTabs } from './AuthTabs';
+import { AuthHeader } from './AuthTabs';
 
-/** Split-screen authentication layout: cinematic mining photograph left, form right. */
-export function AuthLayout({
-  active,
-  subtitle,
-  children,
-}: {
-  active: 'sign-in' | 'sign-up';
-  subtitle: string;
-  children: ReactNode;
-}) {
+/**
+ * Split-screen authentication shell, rendered once by app/(auth)/layout.tsx so the
+ * photograph, logo and tabs persist while switching between Sign in and Create account;
+ * only the form below the tabs transitions.
+ */
+export function AuthLayout({ children }: { children: ReactNode }) {
   return (
     <div className="grid min-h-screen lg:grid-cols-[0.95fr_1.05fr]">
       <section
@@ -27,11 +23,12 @@ export function AuthLayout({
           priority
           placeholder="blur"
           sizes="(min-width: 1024px) 48vw, 100vw"
+          data-hero-media
           className="-z-10 object-cover object-[30%_60%] lg:object-[40%_100%]"
         />
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-charcoal-900/70 via-charcoal-900/45 to-charcoal-900/30 lg:from-charcoal-900/55 lg:via-charcoal-900/20 lg:to-charcoal-900/10" />
         <Logo tone="light" showTagline={false} href="/" />
-        <div className="mt-10 max-w-md lg:mt-14">
+        <div data-hero-step className="mt-10 max-w-md lg:mt-14">
           <p className="text-xs font-medium uppercase tracking-[0.35em] text-mineral-0/90">
             Mining Service Providers
           </p>
@@ -45,13 +42,13 @@ export function AuthLayout({
         </div>
       </section>
 
-      <main id="main" className="flex items-center justify-center bg-surface px-5 py-12 sm:px-10">
+      <main
+        id="main"
+        tabIndex={-1}
+        className="outline-none flex items-center justify-center bg-surface px-5 py-12 sm:px-10"
+      >
         <div className="w-full max-w-[28rem]">
-          <div className="flex flex-col items-center text-center">
-            <Logo size="lg" showTagline={false} href={null} className="hidden lg:inline-flex" />
-            <h1 className="text-2xl font-light text-charcoal-700 lg:mt-5">{subtitle}</h1>
-          </div>
-          <AuthTabs active={active} className="mt-8" />
+          <AuthHeader />
           <div className="mt-7">{children}</div>
         </div>
       </main>

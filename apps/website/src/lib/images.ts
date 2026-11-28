@@ -6,15 +6,30 @@
 import authWorkerPortrait from '../../public/images/auth-worker-portrait.webp';
 import ctaEmeraldRock from '../../public/images/cta-emerald-rock.webp';
 import heroWorkerTruck from '../../public/images/hero-worker-truck.webp';
-import mockupLaptopDashboard from '../../public/images/mockup-laptop-dashboard.webp';
-import mockupLaptopWorkflow from '../../public/images/mockup-laptop-workflow.webp';
+import mockupLaptopOverview from '../../public/images/mockup-laptop-overview.webp';
+import mockupLaptopPhoneOverview from '../../public/images/mockup-laptop-phone-overview.webp';
 import mockupPhoneJobs from '../../public/images/mockup-phone-jobs.webp';
 import serviceVehicleDiagonal from '../../public/images/service-vehicle-diagonal.webp';
 import truckDiagonalRight from '../../public/images/truck-diagonal-right.webp';
 import truckDustDiagonal from '../../public/images/truck-dust-diagonal.webp';
 import workerTruckWide from '../../public/images/worker-truck-wide.webp';
+import workerTruckDiagonal from '../../public/images/worker-truck-diagonal.webp';
+import technicianMachinery from '../../public/images/technician-machinery.webp';
+import miningPitSunset from '../../public/images/mining-pit-sunset.webp';
 
 export const images = {
+  workerTruckDiagonal: {
+    src: workerTruckDiagonal,
+    alt: 'Mining service technician looking up at an open-pit mine, with a haul truck behind',
+  },
+  technicianMachinery: {
+    src: technicianMachinery,
+    alt: 'Technician in a hard hat and gloves servicing hydraulic components on heavy mining equipment',
+  },
+  miningPitSunset: {
+    src: miningPitSunset,
+    alt: 'Terraced open-pit mine walls lit by the setting sun',
+  },
   heroWorkerTruck: {
     src: heroWorkerTruck,
     alt: 'Mining technician in a hard hat and high-visibility workwear at an open-pit mine, with a haul truck behind',
@@ -40,16 +55,18 @@ export const images = {
     alt: 'Haul truck on a mine road beneath terraced pit walls',
   },
   ctaEmeraldRock: { src: ctaEmeraldRock, alt: '' },
-  mockupLaptopDashboard: {
-    src: mockupLaptopDashboard,
-    alt: 'VESPER S web app operations overview showing open requests, active work orders, SLA risk and the service workflow',
+  mockupLaptopPhoneOverview: {
+    src: mockupLaptopPhoneOverview,
+    alt: "VESPER S on a laptop showing the operations overview and service workflow, beside the mobile app showing a technician's jobs for today",
   },
-  mockupLaptopWorkflow: {
-    src: mockupLaptopWorkflow,
-    alt: 'VESPER S web app showing the operations overview and the request-to-close service workflow',
+  mockupLaptopOverview: {
+    src: mockupLaptopOverview,
+    alt: 'VESPER S web app showing open requests, active work orders, SLA risk and the request-to-dispatch service workflow',
   },
   mockupPhoneJobs: {
     src: mockupPhoneJobs,
     alt: "VESPER S mobile app showing a technician's jobs for today",
   },
 } as const;
+
+export type ImageKey = keyof typeof images;

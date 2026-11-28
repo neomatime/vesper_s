@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Figtree } from 'next/font/google';
 import type { ReactNode } from 'react';
+import { MotionController } from '@/components/motion/MotionController';
 import { siteConfig } from '@/config/site';
 import './globals.css';
 
@@ -39,8 +40,22 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en-ZA" className={`${figtree.variable} antialiased`}>
-      <body className="min-h-screen bg-surface font-sans text-text">{children}</body>
+    <html
+      lang="en-ZA"
+      className={`${figtree.variable} antialiased`}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
+      <head>
+        {/* Flags JS support before first paint so scroll reveals never hide content without JS. */}
+        <script
+          dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }}
+        />
+      </head>
+      <body className="min-h-screen bg-surface font-sans text-text">
+        <MotionController />
+        {children}
+      </body>
     </html>
   );
 }

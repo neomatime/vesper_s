@@ -12,7 +12,9 @@ export default function MarketingLayout({ children }: Readonly<{ children: React
         Skip to content
       </a>
       <Header />
-      <main id="main">{children}</main>
+      <main id="main" tabIndex={-1} className="outline-none">
+        {children}
+      </main>
       <Footer />
     </>
   );

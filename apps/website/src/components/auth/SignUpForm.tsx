@@ -8,6 +8,7 @@ import { pricingConfig } from '@/config/pricing';
 import { routes } from '@/config/site';
 import { registerOrganisation } from '@/lib/auth-client';
 import { buttonClasses } from '../marketing/ButtonLink';
+import { Spinner } from '../motion/Spinner';
 import { FormField, FormStatus } from './FormField';
 import { Divider, SocialAuthButtons } from './SocialAuthButtons';
 
@@ -125,7 +126,7 @@ export function SignUpForm() {
             </span>
           </label>
           {errors.acceptTerms ? (
-            <p id="acceptTerms-error" className="text-sm text-danger">
+            <p id="acceptTerms-error" className="motion-fade-in text-sm text-danger">
               {errors.acceptTerms}
             </p>
           ) : null}
@@ -136,7 +137,13 @@ export function SignUpForm() {
           disabled={pending}
           className={buttonClasses('primary', 'lg', 'w-full disabled:opacity-70')}
         >
-          {pending ? 'Creating account…' : 'Create account'}
+          {pending ? (
+            <>
+              <Spinner /> Creating account…
+            </>
+          ) : (
+            'Create account'
+          )}
         </button>
         <p className="text-center text-xs text-charcoal-500">
           Your {pricingConfig.trialDays}-day free trial is for your whole organisation. No payment

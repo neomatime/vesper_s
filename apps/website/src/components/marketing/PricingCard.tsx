@@ -25,8 +25,9 @@ function Price({
   if (monthly === null) {
     return <p className={cx(big, 'font-medium leading-none text-charcoal-900')}>Custom</p>;
   }
+  // Keyed by interval so a billing switch re-mounts the price with a quick crossfade.
   return (
-    <div>
+    <div key={interval} className="motion-fade-in">
       <p className="flex items-baseline gap-1.5">
         <span className={cx(big, 'font-medium leading-none text-charcoal-900')}>
           {formatRand(monthly)}
@@ -51,6 +52,7 @@ export function PricingCard({ plan, interval }: { plan: Plan; interval: BillingI
       aria-labelledby={`plan-${plan.id}-name`}
       className={cx(
         'relative flex scroll-mt-28 flex-col rounded-lg border bg-surface p-6 shadow-card',
+        'transition-[box-shadow,translate] duration-[var(--dur-standard)] ease-[var(--ease-out)] hover:-translate-y-0.5 hover:shadow-floating',
         plan.highlighted
           ? 'border-brand-600 bg-accent-surface/40 ring-1 ring-brand-600'
           : 'border-border',
@@ -94,7 +96,8 @@ export function PricingPreviewCard({ plan }: { plan: Plan }) {
   return (
     <article
       className={cx(
-        'relative flex items-end justify-between gap-4 rounded-lg border bg-surface p-6 shadow-card transition-shadow hover:shadow-floating',
+        'group relative flex items-end justify-between gap-4 rounded-lg border bg-surface p-6 shadow-card',
+        'transition-[box-shadow,translate] duration-[var(--dur-standard)] ease-[var(--ease-out)] hover:-translate-y-0.5 hover:shadow-floating',
         plan.highlighted ? 'border-brand-600 ring-1 ring-brand-600' : 'border-border',
       )}
     >
@@ -109,10 +112,15 @@ export function PricingPreviewCard({ plan }: { plan: Plan }) {
             {plan.name}
           </Link>
         </h3>
-        <p className="mb-4 mt-0.5 text-sm text-charcoal-600">{plan.audience}</p>
+        <p className="mb-4 mt-0.5 text-sm text-charcoal-600">{plan.shortAudience}</p>
         <Price plan={plan} interval="monthly" size="md" />
       </div>
-      <ArrowRight aria-hidden className="shrink-0 text-brand-700" size={22} strokeWidth={1.5} />
+      <ArrowRight
+        aria-hidden
+        className="shrink-0 text-brand-700 transition-transform duration-[var(--dur-standard)] ease-[var(--ease-out)] group-hover:translate-x-0.5"
+        size={22}
+        strokeWidth={1.5}
+      />
     </article>
   );
 }

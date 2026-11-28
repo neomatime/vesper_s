@@ -11,11 +11,10 @@ export const siteConfig = {
   /** The VESPER S API. */
   apiUrl: trimSlash(process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000'),
   /**
-   * Sales / demo enquiries. No enquiry mechanism exists yet. When an address is configured
-   * the "Book a demo" and "Talk to sales" CTAs open it; otherwise they link to the
-   * sales-enquiry note on the pricing page.
+   * Demo / sales enquiry address (from the approved demo-page design). The /demo form opens
+   * the visitor's email app addressed here; override with NEXT_PUBLIC_SALES_EMAIL.
    */
-  salesEmail: process.env.NEXT_PUBLIC_SALES_EMAIL ?? '',
+  salesEmail: process.env.NEXT_PUBLIC_SALES_EMAIL || 'vesper@himark.co.za',
 } as const;
 
 export const mainNavigation = [
@@ -33,11 +32,10 @@ export const routes = {
   resources: '/resources',
   signIn: '/sign-in',
   signUp: '/sign-up',
+  demo: '/demo',
   terms: '/legal/terms',
   privacy: '/legal/privacy',
 } as const;
 
-/** Destination for "Book a demo" / "Talk to sales". */
-export const salesHref = siteConfig.salesEmail
-  ? `mailto:${siteConfig.salesEmail}`
-  : `${routes.pricing}#talk-to-sales`;
+/** Destination for every "Book a demo" / "Talk to sales" / "Contact sales" CTA. */
+export const salesHref = routes.demo;

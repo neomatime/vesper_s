@@ -1,6 +1,8 @@
 import { cx } from '@vesper-s/ui-web';
 import { ArrowRight, Download, FileText, Newspaper } from 'lucide-react';
+import Image from 'next/image';
 import Link from 'next/link';
+import { images } from '@/lib/images';
 import { isPublished, type Resource } from '@/content/resources';
 
 const categoryLabel: Record<Resource['category'], string> = {
@@ -22,9 +24,21 @@ export function ResourceCard({ resource, className }: { resource: Resource; clas
 
   return (
     <article className={cx('relative flex items-center gap-5 py-5', className)}>
-      <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg bg-accent-surface text-brand-700">
-        <Icon aria-hidden size={26} strokeWidth={1.5} />
-      </span>
+      {resource.thumbnail ? (
+        <span className="relative h-[72px] w-[128px] shrink-0 overflow-hidden rounded-md bg-mineral-100">
+          <Image
+            src={images[resource.thumbnail].src}
+            alt=""
+            fill
+            sizes="128px"
+            className="object-cover"
+          />
+        </span>
+      ) : (
+        <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg bg-accent-surface text-brand-700">
+          <Icon aria-hidden size={26} strokeWidth={1.5} />
+        </span>
+      )}
       <div className="min-w-0 flex-1">
         <h3 className="text-[1.05rem] font-medium leading-snug text-charcoal-900">
           {published ? (

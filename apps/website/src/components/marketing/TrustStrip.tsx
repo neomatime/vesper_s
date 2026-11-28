@@ -11,6 +11,7 @@ export function TrustStrip({
 }) {
   return (
     <ul
+      data-reveal-stagger
       className={cx(
         'grid gap-y-5 sm:grid-cols-2 lg:flex lg:items-center lg:justify-between lg:divide-x lg:divide-border',
         className,
@@ -22,7 +23,7 @@ export function TrustStrip({
           className="flex items-center gap-3 lg:flex-1 lg:justify-center lg:px-6 first:lg:pl-0 first:lg:justify-start last:lg:pr-0"
         >
           <Icon aria-hidden className="shrink-0 text-brand-700" size={26} strokeWidth={1.5} />
-          <span className="text-[0.95rem] text-charcoal-800">{label}</span>
+          <span className="text-[0.95rem] text-charcoal-800 xl:whitespace-nowrap">{label}</span>
         </li>
       ))}
     </ul>

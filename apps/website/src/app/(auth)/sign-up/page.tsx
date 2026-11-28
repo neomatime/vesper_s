@@ -1,4 +1,3 @@
-import { AuthLayout } from '@/components/auth/AuthLayout';
 import { SignUpForm } from '@/components/auth/SignUpForm';
 import { pageMetadata } from '@/lib/metadata';
 
@@ -10,9 +9,5 @@ export const metadata = pageMetadata({
 });
 
 export default function SignUpPage() {
-  return (
-    <AuthLayout active="sign-up" subtitle="Create your VESPER S account.">
-      <SignUpForm />
-    </AuthLayout>
-  );
+  return <SignUpForm />;
 }

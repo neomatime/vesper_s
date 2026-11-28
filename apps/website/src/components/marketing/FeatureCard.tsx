@@ -10,6 +10,7 @@ export function FeatureCard({
   href,
   variant = 'plain',
   size = 'md',
+  layout = 'column',
   className,
 }: {
   icon: LucideIcon;
@@ -19,9 +20,11 @@ export function FeatureCard({
   variant?: 'plain' | 'card' | 'inline';
   /** `sm` tightens padding and type for dense rows such as the six product modules. */
   size?: 'sm' | 'md';
+  /** `row` puts the icon beside the text (used for the impact cards). */
+  layout?: 'column' | 'row';
   className?: string;
 }) {
-  const inline = variant === 'inline';
+  const inline = variant === 'inline' || layout === 'row';
   const small = size === 'sm';
   return (
     <div
@@ -30,7 +33,9 @@ export function FeatureCard({
         inline ? 'items-start gap-4' : cx('flex-col', small ? 'gap-3' : 'gap-4'),
         variant === 'card' &&
           cx(
-            'rounded-lg border border-border bg-surface shadow-card transition-shadow hover:shadow-floating',
+            'rounded-lg border border-border bg-surface shadow-card',
+            href &&
+              'transition-[box-shadow,translate,border-color] duration-[var(--dur-standard)] ease-[var(--ease-out)] hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-floating',
             small ? 'p-5' : 'p-6',
           ),
         className,

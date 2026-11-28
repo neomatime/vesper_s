@@ -8,6 +8,7 @@ export function SectionHeading({
   align = 'left',
   id,
   as: Heading = 'h2',
+  size = 'md',
   className,
 }: {
   eyebrow?: string;
@@ -16,22 +17,35 @@ export function SectionHeading({
   align?: 'left' | 'center';
   id?: string;
   as?: 'h2' | 'h3';
+  /** `sm` for headings inside dense split sections. */
+  size?: 'sm' | 'md';
   className?: string;
 }) {
   return (
-    <div className={cx(align === 'center' && 'mx-auto text-center', 'max-w-3xl', className)}>
+    <div
+      data-reveal
+      className={cx(align === 'center' && 'mx-auto text-center', 'max-w-4xl', className)}
+    >
       {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
       <Heading
         id={id}
         className={cx(
-          'text-3xl leading-tight text-charcoal-900 sm:text-[2.1rem]',
+          'leading-tight text-charcoal-900',
+          size === 'sm' ? 'text-[1.65rem]' : 'text-3xl sm:text-[2.1rem]',
           eyebrow && 'mt-3',
         )}
       >
         {title}
       </Heading>
       {description ? (
-        <div className="mt-4 text-lg leading-relaxed text-charcoal-600">{description}</div>
+        <div
+          className={cx(
+            'leading-relaxed text-charcoal-600',
+            size === 'sm' ? 'mt-3 text-base' : 'mt-4 text-lg',
+          )}
+        >
+          {description}
+        </div>
       ) : null}
     </div>
   );

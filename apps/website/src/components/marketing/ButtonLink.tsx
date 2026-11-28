@@ -7,7 +7,8 @@ export type ButtonVariant = 'primary' | 'secondary' | 'light' | 'onDark' | 'outl
 type Size = 'sm' | 'md' | 'lg';
 
 const variants: Record<ButtonVariant, string> = {
-  primary: 'bg-brand-700 text-mineral-0 hover:bg-brand-800 border-transparent shadow-subtle',
+  primary:
+    'bg-brand-700 text-mineral-0 hover:bg-brand-800 hover:shadow-card border-transparent shadow-subtle',
   secondary: 'bg-surface text-charcoal-900 border-charcoal-800/70 hover:bg-mineral-50',
   light: 'bg-surface text-charcoal-900 border-border hover:border-charcoal-300 shadow-subtle',
   onDark: 'bg-surface text-charcoal-900 border-transparent hover:bg-mineral-100',
@@ -26,8 +27,12 @@ export function buttonClasses(
   className?: string,
 ) {
   return cx(
-    'inline-flex items-center justify-center gap-2.5 rounded-[5px] border font-medium whitespace-nowrap',
-    'transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500',
+    'group/btn inline-flex items-center justify-center gap-2.5 rounded-[5px] border font-medium whitespace-nowrap',
+    // hoverLift: 1px rise and a touch more shadow; a slight press on click.
+    'transition-[background-color,border-color,color,box-shadow,translate,scale] duration-[var(--dur-fast)] ease-[var(--ease-out)]',
+    'hover:-translate-y-px active:translate-y-0 active:scale-[0.98]',
+    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500',
+    'disabled:pointer-events-none disabled:opacity-60',
     variants[variant],
     sizes[size],
     className,
@@ -52,7 +57,16 @@ export function ButtonLink({
   children: ReactNode;
 }) {
   const trailing =
-    icon === 'arrow' ? <ArrowRight aria-hidden size={18} strokeWidth={1.75} /> : (icon ?? null);
+    icon === 'arrow' ? (
+      <ArrowRight
+        aria-hidden
+        size={18}
+        strokeWidth={1.75}
+        className="transition-transform duration-[var(--dur-standard)] ease-[var(--ease-out)] group-hover/btn:translate-x-0.5"
+      />
+    ) : (
+      (icon ?? null)
+    );
   const classes = buttonClasses(variant, size, className);
   const external = /^(https?:|mailto:)/.test(href);
   return external ? (

@@ -20,6 +20,8 @@ export interface Plan {
   id: PlanId;
   name: string;
   audience: string;
+  /** Shorter audience line used on the homepage preview cards. */
+  shortAudience: string;
   /** Monthly price in whole rand, excluding any annual discount. `null` = custom pricing. */
   monthlyPrice: number | null;
   highlighted?: boolean;
@@ -38,7 +40,8 @@ export const pricingConfig = {
     {
       id: 'starter',
       name: 'Starter',
-      audience: 'For solo operators and small service teams',
+      audience: 'For smaller service teams',
+      shortAudience: 'For solo operators',
       monthlyPrice: 349,
       features: [
         'Up to 10 users',
@@ -54,6 +57,7 @@ export const pricingConfig = {
       id: 'team',
       name: 'Team',
       audience: 'For growing field operations',
+      shortAudience: 'For small teams',
       monthlyPrice: 999,
       features: [
         'Up to 25 users',
@@ -69,6 +73,7 @@ export const pricingConfig = {
       id: 'business',
       name: 'Business',
       audience: 'For established service businesses',
+      shortAudience: 'For growing operations',
       monthlyPrice: 2499,
       highlighted: true,
       features: [
@@ -85,6 +90,7 @@ export const pricingConfig = {
       id: 'enterprise',
       name: 'Enterprise',
       audience: 'For larger multi-site providers',
+      shortAudience: 'For larger organisations',
       monthlyPrice: null,
       features: [
         'Unlimited users and teams',

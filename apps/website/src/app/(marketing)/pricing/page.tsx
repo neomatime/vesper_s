@@ -8,7 +8,7 @@ import { PricingPlans } from '@/components/marketing/PricingPlans';
 import { ProvisionalPricingNotice } from '@/components/marketing/ProvisionalPricingNotice';
 import { CheckList, TrustStrip } from '@/components/marketing/TrustStrip';
 import { pricingConfig } from '@/config/pricing';
-import { routes, salesHref, siteConfig } from '@/config/site';
+import { salesHref } from '@/config/site';
 import { images } from '@/lib/images';
 import { pageMetadata } from '@/lib/metadata';
 
@@ -59,10 +59,17 @@ export default function PricingPage() {
             ]}
           />
         }
-        className="lg:min-h-[440px]"
+        titleSize={3.6}
+        height={24}
+        imageWidth={52}
+        padTop={6.5}
       />
 
-      <PageContainer as="section" aria-labelledby="plans" className="pb-16 pt-4 lg:pt-0">
+      <PageContainer
+        as="section"
+        aria-labelledby="plans"
+        className="pb-12 pt-4 lg:pb-[2vw] lg:pt-0"
+      >
         <h2 id="plans" className="sr-only">
           Plans
         </h2>
@@ -73,7 +80,7 @@ export default function PricingPage() {
       <PageContainer
         as="section"
         aria-labelledby="included"
-        className="border-y border-border py-8"
+        className="border-b border-border py-8 lg:py-[1.6vw]"
       >
         <h2 id="included" className="sr-only">
           Included with every plan
@@ -92,7 +99,7 @@ export default function PricingPage() {
       <PageContainer
         as="section"
         aria-labelledby="faq"
-        className="grid gap-8 py-16 lg:grid-cols-[18rem_1fr] lg:gap-12"
+        className="grid gap-8 py-12 lg:grid-cols-[22%_1fr] lg:gap-[4vw] lg:py-[1.8vw]"
       >
         <div className="lg:border-r lg:border-border lg:pr-10">
           <p className="eyebrow">FAQ</p>
@@ -103,44 +110,13 @@ export default function PricingPage() {
         <FAQAccordion items={faqs} />
       </PageContainer>
 
-      <PageContainer
-        as="section"
-        id="talk-to-sales"
-        aria-labelledby="sales"
-        className="scroll-mt-28 pb-16"
-      >
-        <div className="flex flex-col gap-6 rounded-xl border border-border bg-mineral-50 p-8 md:flex-row md:items-center md:justify-between">
-          <div className="max-w-2xl">
-            <h2 id="sales" className="text-2xl text-charcoal-900">
-              Enterprise plans and product demos
-            </h2>
-            <p className="mt-2 text-charcoal-600">
-              {siteConfig.salesEmail
-                ? 'Talk to our team about multi-site operations, custom integrations or a guided demo.'
-                : `Our sales enquiry channel is being set up and will be available here soon. In the meantime, you can explore VESPER S yourself with a ${trial}-day free trial.`}
-            </p>
-          </div>
-          {siteConfig.salesEmail ? (
-            <ButtonLink href={salesHref} icon="arrow">
-              Contact sales
-            </ButtonLink>
-          ) : (
-            <ButtonLink href={routes.signUp} icon="arrow">
-              Start free trial
-            </ButtonLink>
-          )}
-        </div>
-      </PageContainer>
-
       <CTASection
         title="Ready to run a smarter mining service business?"
         description={`Start your ${trial}-day free trial today. No credit card required.`}
         secondary={
-          siteConfig.salesEmail ? (
-            <ButtonLink href={salesHref} variant="outlineOnDark" size="lg" icon="arrow">
-              Contact sales
-            </ButtonLink>
-          ) : null
+          <ButtonLink href={salesHref} variant="outlineOnDark" size="lg" icon="arrow">
+            Contact sales
+          </ButtonLink>
         }
       />
     </>

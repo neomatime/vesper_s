@@ -11,6 +11,7 @@ import {
   CreditCard,
   FileText,
   Mountain,
+  Play,
   SearchCheck,
   Settings,
   ShieldCheck,
@@ -20,17 +21,17 @@ import {
   Wrench,
   Zap,
 } from 'lucide-react';
-import Image from 'next/image';
 import { PageContainer } from '@/components/layout/PageContainer';
 import { ButtonLink } from '@/components/marketing/ButtonLink';
 import { CTASection } from '@/components/marketing/CTASection';
+import { DiagonalImage } from '@/components/marketing/DiagonalImage';
 import { FeatureCard } from '@/components/marketing/FeatureCard';
 import { HeroSection } from '@/components/marketing/HeroSection';
 import { PhoneMockup, ProductMockup } from '@/components/marketing/ProductMockup';
 import { SectionHeading } from '@/components/marketing/SectionHeading';
 import { TrustStrip } from '@/components/marketing/TrustStrip';
 import { pricingConfig } from '@/config/pricing';
-import { routes, salesHref } from '@/config/site';
+import { routes } from '@/config/site';
 import { images } from '@/lib/images';
 import { pageMetadata } from '@/lib/metadata';
 
@@ -126,27 +127,33 @@ export default function ProductPage() {
       <HeroSection
         title="Everything your mining service business needs to run smoothly."
         description="VESPER S helps service providers manage requests, work orders, field teams, equipment, quotations, and invoicing across all your mining clients."
-        image={images.workerTruckWide}
-        imagePosition="65% 30%"
+        image={images.truckDiagonalRight}
+        imagePosition="50% 56%"
+        diagonal={false}
+        fade="linear-gradient(to right, transparent 4%, rgba(0,0,0,0.2) 26%, rgba(0,0,0,0.8) 42%, black 54%)"
         actions={
           <>
             <ButtonLink href={routes.signUp} size="lg" icon="arrow">
               Start your {pricingConfig.trialDays}-day free trial
             </ButtonLink>
-            <ButtonLink href={salesHref} size="lg" variant="secondary" icon="arrow">
+            <ButtonLink
+              href={routes.demo}
+              size="lg"
+              variant="secondary"
+              icon={<Play aria-hidden size={16} strokeWidth={1.75} />}
+            >
               Book a demo
             </ButtonLink>
           </>
         }
-        aside={<ProductMockup screen="workflow" priority className="lg:translate-y-[4%]" />}
-        className="lg:min-h-[600px]"
+        aside={<ProductMockup priority />}
+        asideClassName="lg:bottom-[calc(var(--cw)*-0.0155)] lg:right-[var(--aside-right)] lg:w-[calc(var(--cw)*0.4)]"
+        titleSize={3.1}
+        height={30.5}
+        imageWidth={80}
       />
 
-      <PageContainer
-        as="section"
-        aria-labelledby="assurances"
-        className="border-b border-border py-10"
-      >
+      <PageContainer as="section" aria-labelledby="assurances" className="py-8 lg:py-[2.6vw]">
         <h2 id="assurances" className="sr-only">
           Why teams choose VESPER S
         </h2>
@@ -160,7 +167,7 @@ export default function ProductPage() {
         />
       </PageContainer>
 
-      <section aria-labelledby="modules" className="bg-mineral-50 py-20">
+      <section aria-labelledby="modules" className="bg-mineral-50 py-14 lg:py-[2vw]">
         <PageContainer>
           <SectionHeading
             id="modules"
@@ -168,13 +175,25 @@ export default function ProductPage() {
             title="All the tools to manage your mining service operations."
             align="center"
           />
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+          <div
+            data-reveal-stagger
+            className="mt-8 grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:mt-[2vw] lg:grid-cols-6"
+          >
             {modules.map((module) => (
-              <FeatureCard key={module.title} {...module} variant="card" size="sm" />
+              <FeatureCard
+                key={module.title}
+                {...module}
+                variant="card"
+                size="sm"
+                href={routes.demo}
+              />
             ))}
           </div>
 
-          <div className="mt-8 grid gap-8 rounded-xl border border-border bg-surface p-6 shadow-card lg:grid-cols-[minmax(0,18rem)_1fr] lg:items-center lg:p-10">
+          <div
+            data-reveal
+            className="mt-5 grid gap-8 rounded-xl border border-border bg-surface p-6 shadow-card lg:grid-cols-[24%_1fr] lg:items-center lg:p-[2vw]"
+          >
             <div className="lg:border-r lg:border-border lg:pr-10">
               <p className="eyebrow">Service workflow</p>
               <h2 className="mt-3 text-3xl leading-tight text-charcoal-900">
@@ -185,7 +204,10 @@ export default function ProductPage() {
               </p>
             </div>
             <div>
-              <ol className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
+              <ol
+                data-reveal-stagger
+                className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6 lg:gap-[2vw]"
+              >
                 {workflow.map((step, index) => (
                   <li key={step.title} className="relative">
                     <div
@@ -214,7 +236,7 @@ export default function ProductPage() {
                       <ArrowRight
                         aria-hidden
                         size={16}
-                        className="absolute -right-3 top-1/2 hidden -translate-y-1/2 text-charcoal-500 xl:block"
+                        className="absolute right-[-1.6vw] top-1/2 hidden -translate-y-1/2 text-charcoal-500 lg:block"
                       />
                     ) : null}
                   </li>
@@ -230,61 +252,65 @@ export default function ProductPage() {
       </section>
 
       <section aria-labelledby="experience" className="bg-surface">
-        <div className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
-          <div className="relative aspect-[16/10] overflow-hidden lg:aspect-auto lg:h-full lg:min-h-[420px]">
-            <Image
-              src={images.heroWorkerTruck.src}
-              alt={images.heroWorkerTruck.alt}
-              fill
-              placeholder="blur"
-              sizes="(min-width: 1024px) 45vw, 100vw"
-              className="object-cover object-[70%_30%]"
+        <div className="grid items-center lg:grid-cols-[36%_1fr_33%] lg:items-stretch">
+          <DiagonalImage
+            image={images.workerTruckDiagonal}
+            cutTop={86}
+            cutBottom={66}
+            band={10}
+            objectPosition="72% 40%"
+            sizes="(min-width: 1024px) 36vw, 100vw"
+            className="aspect-[16/8] lg:aspect-auto lg:h-auto lg:min-h-[18.5vw]"
+          />
+          <div className="px-5 py-10 sm:px-8 lg:self-center lg:px-[2vw] lg:py-[1.5vw]">
+            <SectionHeading
+              id="experience"
+              eyebrow="Product experience"
+              title="Operational clarity, from site to office."
+              size="sm"
+              description="Keep service requests, work orders, teams, equipment, and client commitments in one place — with real-time visibility and clear, actionable insights."
             />
-            <div
-              aria-hidden
-              className="absolute inset-y-0 right-0 w-1/3 bg-gradient-to-b from-brand-700 to-forest diagonal-right"
-            />
+            <ul
+              data-reveal-stagger
+              className="mt-4 flex flex-col gap-2 text-[0.95rem] text-charcoal-800"
+            >
+              <Check>Track work and performance in real time</Check>
+              <Check>Coordinate teams and equipment across sites</Check>
+              <Check>Give mining clients clear, up-to-date visibility</Check>
+            </ul>
           </div>
-          <div className="grid gap-10 px-5 pb-16 sm:px-8 lg:grid-cols-2 lg:items-center lg:py-16 lg:pl-0 lg:pr-12">
-            <div>
-              <SectionHeading
-                id="experience"
-                eyebrow="Product experience"
-                title="Operational clarity, from site to office."
-                description="Keep service requests, work orders, teams, equipment, and client commitments in one place — with real-time visibility and clear, actionable insights."
-              />
-              <ul className="mt-6 flex flex-col gap-3 text-[0.95rem] text-charcoal-800">
-                <Check>Track work and performance in real time</Check>
-                <Check>Coordinate teams and equipment across sites</Check>
-                <Check>Give mining clients clear, up-to-date visibility</Check>
-              </ul>
+          <div className="px-5 pb-10 sm:px-8 lg:self-center lg:px-0 lg:pb-0 lg:pr-[0.6vw]">
+            <div data-reveal>
+              <ProductMockup variant="laptop" />
             </div>
-            <ProductMockup showPhone={false} />
           </div>
         </div>
       </section>
 
       <section
         aria-labelledby="mobile-app"
-        className="relative overflow-hidden border-y border-border bg-mineral-50"
+        className="relative border-y border-border bg-mineral-50"
       >
-        <PageContainer className="grid items-center gap-12 py-16 lg:grid-cols-[12rem_1fr_1fr] lg:py-12">
-          <div className="relative mx-auto w-40 lg:w-full">
+        <PageContainer className="grid items-center gap-10 py-14 lg:grid-cols-[19vw_1fr_1fr] lg:gap-[4vw] lg:py-[1.5vw]">
+          <div className="relative mx-auto w-48 lg:mx-0 lg:w-full">
             <div
               aria-hidden
-              className="absolute -left-10 bottom-0 h-3/4 w-2/3 bg-brand-700 [clip-path:polygon(55%_0,100%_0,45%_100%,0_100%)]"
+              className="absolute inset-x-[-12%] bottom-[8%] top-[25%] bg-gradient-to-b from-brand-600 to-brand-800 [clip-path:polygon(62%_0,100%_0,38%_100%,0_100%)]"
             />
-            <PhoneMockup className="relative w-full" />
+            <div data-reveal className="relative">
+              <PhoneMockup className="mx-auto w-[58%]" />
+            </div>
           </div>
-          <div className="lg:border-r lg:border-border lg:pr-12">
+          <div className="lg:border-r lg:border-border lg:pr-[4vw]">
             <SectionHeading
               id="mobile-app"
               eyebrow="Mobile app"
               title="Get work done in the field."
+              size="sm"
               description="Give your technicians a simple, powerful mobile app to receive jobs, update work status, capture notes and photos, and close work — anytime, anywhere on site."
             />
           </div>
-          <ul className="flex flex-col gap-6 text-charcoal-800">
+          <ul data-reveal-stagger className="flex flex-col gap-6 text-charcoal-800">
             {[
               { icon: CalendarCheck, label: 'Receive and manage assigned jobs' },
               { icon: Camera, label: 'Capture notes and photos on site' },
@@ -299,7 +325,7 @@ export default function ProductPage() {
         </PageContainer>
       </section>
 
-      <section aria-labelledby="impact" className="bg-surface py-20">
+      <section aria-labelledby="impact" className="bg-surface py-14 lg:py-[2.4vw]">
         <PageContainer>
           <SectionHeading
             id="impact"
@@ -307,9 +333,9 @@ export default function ProductPage() {
             title="Drive a more efficient and profitable service business."
             align="center"
           />
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div data-reveal-stagger className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {benefits.map((benefit) => (
-              <FeatureCard key={benefit.title} {...benefit} variant="card" />
+              <FeatureCard key={benefit.title} {...benefit} variant="card" layout="row" />
             ))}
           </div>
         </PageContainer>

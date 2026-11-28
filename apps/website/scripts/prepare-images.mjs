@@ -14,7 +14,9 @@ const source = join(here, '..', '..', '..', 'public', 'assets');
 const out = join(here, '..', 'public', 'images');
 mkdirSync(out, { recursive: true });
 
-const src = (name) => join(source, `ChatGPT Image Nov 28, 2026, ${name}.png`);
+// Names containing a file extension are used as-is; others are ChatGPT export timestamps.
+const src = (name) =>
+  join(source, /\.\w+$/.test(name) ? name : `ChatGPT Image Nov 28, 2026, ${name}.png`);
 
 const photos = [
   ['03_18_35 PM-1', 'hero-worker-truck', 1672],
@@ -24,13 +26,27 @@ const photos = [
   ['03_18_38 PM-3', 'service-vehicle-diagonal', 1672],
   ['03_18_40 PM-5', 'truck-diagonal-right', 1672],
   ['03_18_41 PM-6', 'cta-emerald-rock', 1672],
+  ['03_18_47 PM-10', 'worker-truck-diagonal', 1672],
+  ['Technician Machinery Repair.webp', 'technician-machinery', 1672],
+  ['Mining Pit Sunset Panorama.webp', 'mining-pit-sunset', 2000],
 ];
 
-const mockups = [
-  ['03_18_43 PM-7', 'mockup-laptop-dashboard', 1448],
-  ['03_18_45 PM-9', 'mockup-laptop-workflow', 1448],
-  ['03_18_44 PM-8', 'mockup-phone-jobs', 1086],
+const mockups = [['03_18_44 PM-8', 'mockup-phone-jobs', 1086]];
+
+// Mockups supplied with a transparent background: trim the empty margin and convert.
+const transparentMockups = [
+  ['VESPER Operations Overview Mockup-1 (1).png', 'mockup-laptop-phone-overview', 1600],
+  ['Mockup Laptop Overview Workflow.webp', 'mockup-laptop-overview', 1600],
 ];
+
+for (const [name, file, width] of transparentMockups) {
+  await sharp(src(name))
+    .trim({ threshold: 1 })
+    .resize({ width })
+    .webp({ quality: 84, alphaQuality: 90 })
+    .toFile(join(out, `${file}.webp`));
+  console.log(`mockup ${file}.webp`);
+}
 
 for (const [name, file, width] of photos) {
   await sharp(src(name))

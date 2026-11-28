@@ -6,6 +6,8 @@
  * its file details, then setting `status: 'published'`.
  */
 
+import type { ImageKey } from '@/lib/images';
+
 export type ResourceCategory = 'article' | 'video' | 'guide' | 'template' | 'product-update';
 
 interface BaseResource {
@@ -13,6 +15,8 @@ interface BaseResource {
   category: ResourceCategory;
   title: string;
   summary: string;
+  /** Optional thumbnail from the website image library (src/lib/images.ts). */
+  thumbnail?: ImageKey;
 }
 
 export interface PublishedResource extends BaseResource {
@@ -54,6 +58,7 @@ export const resources: Resource[] = [
   {
     id: 'reduce-equipment-downtime',
     category: 'article',
+    thumbnail: 'technicianMachinery',
     status: 'planned',
     title: '5 ways to reduce equipment downtime for your clients.',
     summary: 'Practical maintenance and response habits that keep client equipment running.',
@@ -61,6 +66,7 @@ export const resources: Resource[] = [
   {
     id: 'high-performing-field-teams',
     category: 'article',
+    thumbnail: 'workerTruckWide',
     status: 'planned',
     title: 'Building high-performing field teams in the mining sector.',
     summary: 'Structuring, scheduling and supporting technicians on remote sites.',
@@ -68,6 +74,7 @@ export const resources: Resource[] = [
   {
     id: 'digital-job-workflow',
     category: 'article',
+    thumbnail: 'serviceVehicleDiagonal',
     status: 'planned',
     title: 'The benefits of a digital job and service workflow.',
     summary: 'Moving from paper job cards to a connected request-to-invoice workflow.',

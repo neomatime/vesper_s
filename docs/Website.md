@@ -5,16 +5,17 @@ Code: `apps/website` (Next.js App Router, Tailwind v4, Lucide). Design reference
 
 ## 1. Routes
 
-| Route                            | Reference design                         | Notes                                                      |
-| -------------------------------- | ---------------------------------------- | ---------------------------------------------------------- |
-| `/`                              | VESPER S Mining Management Landing Page  | Pricing preview reads the central pricing config           |
-| `/product`                       | VESPER S Mining Operations Platform      | Six approved modules; Request → Close workflow             |
-| `/pricing`                       | VESPER S Mining Pricing Page             | Monthly/annual toggle, FAQ accordion, sales note           |
-| `/customers`                     | Trusted by Mining Service Providers      | Adapted — no fictional logos, stats or testimonials        |
-| `/resources`                     | VESPER S Mining Resources Hub            | Typed content; unwritten items show "Coming soon"          |
-| `/sign-in`                       | Vesper Mining Service Login Split-Screen | Honest not-connected state                                 |
-| `/sign-up`                       | VESPER Mining Service Account Creation   | Organisation sign-up, consent required, no payment details |
-| `/legal/terms`, `/legal/privacy` | —                                        | Placeholders so consent links resolve; not indexed         |
+| Route                            | Reference design                                             | Notes                                                                                   |
+| -------------------------------- | ------------------------------------------------------------ | --------------------------------------------------------------------------------------- |
+| `/`                              | VESPER S Mining Management Landing Page                      | Pricing preview reads the central pricing config                                        |
+| `/product`                       | VESPER S Mining Operations Platform                          | Six approved modules; Request → Close workflow                                          |
+| `/pricing`                       | VESPER S Mining Pricing Page                                 | Monthly/annual toggle, FAQ accordion, sales note                                        |
+| `/customers`                     | Trusted by Mining Service Providers                          | Adapted — no fictional logos, stats or testimonials                                     |
+| `/resources`                     | VESPER S Mining Resources Hub                                | Typed content; unwritten items show "Coming soon"                                       |
+| `/sign-in`                       | Vesper Mining Service Login Split-Screen                     | Honest not-connected state                                                              |
+| `/sign-up`                       | VESPER Mining Service Account Creation                       | Organisation sign-up, consent required, no payment details                              |
+| `/demo`                          | VESPER Trade "Request a demo" layout, rebranded for VESPER S | Form opens the visitor's email app addressed to the sales inbox; no enquiry backend yet |
+| `/legal/terms`, `/legal/privacy` | —                                                            | Placeholders so consent links resolve; not indexed                                      |
 
 ## 2. Where things live
 
@@ -36,6 +37,8 @@ Code: `apps/website` (Next.js App Router, Tailwind v4, Lucide). Design reference
 - **Pricing FAQ answers** (plan changes, trial support).
 - **Marketing claims:** "No credit card required", "Full access", "Set up in minutes", "Fast setup",
   "Secure cloud platform", "Dedicated success support", support levels per plan.
+- **Demo page:** confirm `vesper@himark.co.za` is the right VESPER S enquiry inbox (taken from the
+  VESPER Trade design) and that the team can honour "We'll respond within 1 business day".
 - **Terms of Service and Privacy Policy** (POPIA) — placeholders only.
 - **Customers page** — publish logos, statistics or testimonials only with customer consent.
 
@@ -52,7 +55,36 @@ Code: `apps/website` (Next.js App Router, Tailwind v4, Lucide). Design reference
 
 ## 5. Missing image assets
 
-- Technician working on machinery (Customers "stories" image in the design) — service-vehicle
-  photo used instead.
-- Article thumbnails for the resources list.
+- Dedicated article thumbnails (existing site photography is used for now; the design's
+  tablet-in-hand photo is not available).
 - Final logo files and favicon (wordmark is rendered in type; icon is an interim SVG).
+
+## 6. Motion and interaction system
+
+No animation library: CSS plus small browser APIs. Tokens and presets live in
+`apps/website/src/app/motion.css`; behaviour in `src/components/motion/`.
+
+| Preset            | Where                                                                | Implementation                                                                                  |
+| ----------------- | -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `pageEnter`       | Every navigation, including between route groups                     | React `<ViewTransition>` in `app/template.tsx` and each group's `template.tsx`; header anchored |
+| `fadeUp`          | Section headings, CTA bands, single blocks (`data-reveal`)           | IntersectionObserver + Web Animations API, once only                                            |
+| `staggerChildren` | Card grids, lists (`data-reveal-stagger`)                            | 70 ms per item, capped at 5 steps                                                               |
+| `softScale`       | Diagonal-cut photography (`data-reveal="soft"`)                      | Image settles from 1.03 → 1                                                                     |
+| Hero entrance     | Every hero (`data-hero-step`, `data-hero-media`, `data-hero-device`) | CSS, 80 ms steps, runs at first paint                                                           |
+| `hoverLift`       | Buttons, linked cards, pricing cards                                 | 1–2 px rise + shadow, press scale 0.98                                                          |
+| `accordionExpand` | Pricing FAQ                                                          | `::details-content` + `interpolate-size` (snaps in older browsers)                              |
+
+Tokens: fast 150 ms · standard 240 ms · reveal 520 ms · stagger 70 ms · ease-out
+`cubic-bezier(0.22, 1, 0.36, 1)`.
+
+Safeguards:
+
+- `prefers-reduced-motion: reduce` — nothing is hidden, reveals and page transitions are off.
+- Content is only hidden for reveal when JS has flagged `html.js` before paint, and a CSS
+  fallback reveals everything after 3 s if scripts fail.
+- Reveals use the Web Animations API rather than DOM attributes, so server-rendered markup
+  is never modified before React hydrates.
+- `data-scroll-behavior="smooth"` lets Next.js jump instantly to the top on navigation while
+  in-page anchors scroll smoothly. Focus moves to the visible `#main` after navigation.
+- Loading indicators appear only for real requests (auth submit, OAuth hand-off). The site
+  has no asynchronously loaded content, so no skeletons are used.
