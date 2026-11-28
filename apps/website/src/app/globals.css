@@ -57,3 +57,21 @@
   text-transform: uppercase;
   color: var(--color-brand-700);
 }
+
+/*
+ * Scrollbars are hidden across the whole site (matching the web app). Pages still scroll
+ * with the wheel, trackpad, touch and keyboard; only the visible bar is removed.
+ */
+html,
+body,
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
