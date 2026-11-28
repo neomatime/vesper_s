@@ -1,15 +1,7 @@
 import type { ReactNode } from 'react';
-import { AppShell } from '@/components/layout/app-shell';
-import { accountNavigation } from '@/components/navigation/navigation';
+import { AppShell } from '@/components/shell/app-shell';
 
-/** Account area — separate from the operational sidebar, reached via the user menu. */
+/** Account area (My Profile, Settings, Activity History): top bar only, reached via the profile menu. */
 export default function AccountLayout({ children }: Readonly<{ children: ReactNode }>) {
-  return (
-    <AppShell
-      navigation={[{ label: 'Account', items: accountNavigation }]}
-      navigationLabel="Account"
-    >
-      {children}
-    </AppShell>
-  );
+  return <AppShell withSidebar={false}>{children}</AppShell>;
 }

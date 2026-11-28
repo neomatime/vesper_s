@@ -16,4 +16,171 @@
     font-weight: var(--font-weight-heading);
     letter-spacing: -0.01em;
   }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+/*
+ * Dark mode: the design-token colour variables are redefined under `html.dark`, so every
+ * utility (bg-surface, text-charcoal-900, border-border, bg-amber-50 …) switches together.
+ * Neutral scales are inverted; brand greens are lifted for contrast on dark surfaces.
+ */
+html.dark {
+  color-scheme: dark;
+  --color-background: #0e1311;
+  --color-surface: #161d1a;
+  --color-surface-muted: #1c2420;
+  --color-border: #26302b;
+  --color-border-strong: #34403a;
+  --color-text: #e7ece9;
+  --color-text-muted: #9aa49f;
+  --color-text-subtle: #7d8782;
+
+  --color-mineral-0: #161d1a;
+  --color-mineral-50: #1b2320;
+  --color-mineral-100: #222b27;
+  --color-mineral-200: #2b3530;
+  --color-mineral-300: #3a4540;
+
+  --color-charcoal-300: #5d6762;
+  --color-charcoal-400: #78827d;
+  --color-charcoal-500: #939d98;
+  --color-charcoal-600: #aab3ae;
+  --color-charcoal-700: #c2cac6;
+  --color-charcoal-800: #d8dedb;
+  --color-charcoal-900: #eef2f0;
+
+  --color-brand-50: #13261c;
+  --color-brand-100: #173022;
+  --color-brand-200: #1f4a33;
+  --color-brand-300: #2c6b48;
+  --color-brand-400: #3d9463;
+  --color-brand-500: #4fb079;
+  --color-brand-600: #5cc289;
+  --color-brand-700: #6fd19a;
+  --color-brand-800: #1d8a52;
+  --color-brand-900: #23a061;
+  --color-brand-950: #c8eed8;
+
+  --color-accent: #6fd19a;
+  --color-accent-hover: #8adcae;
+  --color-accent-surface: #13261c;
+  --color-success-surface: #13261c;
+  --color-warning-surface: #2a2113;
+  --color-danger-surface: #2c1614;
+  --color-info-surface: #1c2420;
+
+  --color-amber-50: #2a2113;
+  --color-amber-200: #5a4317;
+  --color-amber-300: #7a5a1c;
+  --color-amber-700: #f0b45c;
+  --color-amber-800: #f3c57f;
+  --color-amber-900: #f7d7a6;
+  --color-red-50: #2c1614;
+  --color-red-200: #5e2620;
+  --color-red-400: #e0716a;
+  --color-red-700: #f08a83;
+  --color-red-900: #f7b8b3;
+  --color-sky-50: #10232c;
+  --color-sky-100: #163240;
+  --color-sky-700: #7cc3e6;
+  --color-sky-900: #b4def2;
+
+  --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-floating: 0 12px 32px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+html.dark .vs-skeleton {
+  background: linear-gradient(90deg, #1c2420 25%, #232d28 37%, #1c2420 63%);
+  background-size: 200% 100%;
+}
+
+/*
+ * Motion: restrained 150–250ms ease-out transitions for overlays, menus and toasts.
+ * Everything is disabled for visitors who prefer reduced motion.
+ */
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes vs-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes vs-pop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale(0.98);
+  }
+}
+@keyframes vs-drawer {
+  from {
+    opacity: 0.4;
+    transform: translate3d(32px, 0, 0);
+  }
+}
+@keyframes vs-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+}
+@keyframes vs-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.vs-fade {
+  animation: vs-fade 180ms var(--ease-out) both;
+}
+.vs-pop {
+  animation: vs-pop 180ms var(--ease-out) both;
+}
+.vs-drawer {
+  animation: vs-drawer 240ms var(--ease-out) both;
+}
+.vs-rise {
+  animation: vs-rise 220ms var(--ease-out) both;
+}
+.vs-skeleton {
+  background: linear-gradient(90deg, #eef1ef 25%, #f6f8f7 37%, #eef1ef 63%);
+  background-size: 200% 100%;
+  animation: vs-shimmer 1.4s ease infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vs-fade,
+  .vs-pop,
+  .vs-drawer,
+  .vs-rise,
+  .vs-skeleton {
+    animation: none !important;
+  }
+  * {
+    transition-duration: 0s !important;
+  }
+}
+
+/*
+ * Scrollbars are hidden across the whole UI. Content still scrolls with the wheel,
+ * trackpad, touch and keyboard; only the visible bar is removed.
+ */
+html,
+body,
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }

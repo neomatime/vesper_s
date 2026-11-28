@@ -1,11 +1,17 @@
 import type { Metadata } from 'next';
-import { ModulePage } from '@/components/layout/module-page';
-import { getNavItem } from '@/components/navigation/navigation';
+import { Suspense } from 'react';
+import { PageSkeleton } from '@/components/ui/layout';
+import { AgreementsPage } from '@/features/agreements/agreements-page';
 
-const item = getNavItem('service-agreements');
+export const metadata: Metadata = { title: 'Service Agreements' };
 
-export const metadata: Metadata = { title: item.title };
+// Workspace data lives in the browser store, so there is nothing to prerender here.
+export const instant = false;
 
 export default function Page() {
-  return <ModulePage item={item} />;
+  return (
+    <Suspense fallback={<PageSkeleton />}>
+      <AgreementsPage />
+    </Suspense>
+  );
 }

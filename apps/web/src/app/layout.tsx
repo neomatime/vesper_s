@@ -1,9 +1,15 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { Figtree } from 'next/font/google';
 import type { ReactNode } from 'react';
+import { THEME_SCRIPT } from '@/components/shell/theme-toggle';
 import './globals.css';
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
+const figtree = Figtree({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600'],
+  variable: '--font-figtree',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   title: {
@@ -17,8 +23,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en-ZA" className={`${inter.variable} antialiased`}>
-      <body className="min-h-screen bg-background text-text [font-family:var(--font-inter),var(--font-sans)]">
+    // The theme script sets the `dark` class before paint, so React must not warn about it.
+    <html lang="en-ZA" className={`${figtree.variable} antialiased`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
+      <body className="min-h-screen text-text [font-family:var(--font-figtree),var(--font-sans)]">
         {children}
       </body>
     </html>

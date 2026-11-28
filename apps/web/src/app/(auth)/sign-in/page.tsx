@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { AuthForm } from '@/components/forms/auth-form';
 import { TextField } from '@/components/forms/text-field';
-import { env } from '@/lib/env';
 
 export const metadata: Metadata = { title: 'Sign in' };
 
@@ -24,11 +23,9 @@ export default function SignInPage() {
               Start a free trial
             </Link>
           </span>
-          {env.isDevelopment ? (
-            <Link href="/overview" className="text-text-subtle hover:underline">
-              Development: open the dashboard shell
-            </Link>
-          ) : null}
+          <Link href="/overview" className="text-text-subtle hover:underline">
+            Explore the demonstration workspace (fictional sample data, no sign-in)
+          </Link>
         </div>
       }
     >
