@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type { ReactNode } from 'react';
+import { ThemeToggle } from '@/components/shell/theme-toggle';
 import { env } from '@/lib/env';
 
 /** "VESPER [S]" lock-up. `tone="light"` for use over dark imagery. */
@@ -111,7 +112,10 @@ export function AuthLayout({ children }: { children: ReactNode }) {
         </div>
       </section>
 
-      <main id="main" tabIndex={-1} className="flex items-center justify-center px-5 py-12 outline-none sm:px-10">
+      <main id="main" tabIndex={-1} className="relative flex items-center justify-center px-5 py-16 outline-none sm:px-10">
+        <div className="absolute right-4 top-4 sm:right-6 sm:top-6">
+          <ThemeToggle />
+        </div>
         <div className="w-full max-w-[28rem]">
           <AuthHeader />
           <div className="mt-7">{children}</div>
