@@ -1,0 +1,24 @@
+packages:
+  - apps/*
+  - packages/*
+
+# React Native / Metro resolve most reliably from a hoisted node_modules layout. This also
+# keeps a single React instance shared by the web apps, mobile app and shared packages.
+nodeLinker: hoisted
+autoInstallPeers: true
+strictPeerDependencies: false
+
+# Only fetch native binaries (Next SWC, Turbo, sharp, rolldown, ...) for the machine running
+# the install, instead of every OS/CPU combination.
+supportedArchitectures:
+  os: [current]
+  cpu: [current]
+  libc: [current]
+
+# Dependencies whose install scripts are allowed to run.
+onlyBuiltDependencies:
+  - '@nestjs/core'
+  - '@tailwindcss/oxide'
+  - esbuild
+  - sharp
+  - unrs-resolver

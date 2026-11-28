@@ -1,0 +1,31 @@
+{
+  "name": "vesper-s",
+  "version": "0.1.0",
+  "private": true,
+  "description": "VESPER S — mining service management platform by HIMARK (monorepo).",
+  "packageManager": "pnpm@10.33.0",
+  "engines": {
+    "node": ">=22.12.0",
+    "pnpm": ">=10.0.0"
+  },
+  "scripts": {
+    "dev": "turbo run dev --filter=@vesper-s/website --filter=@vesper-s/web --filter=@vesper-s/api",
+    "dev:website": "turbo run dev --filter=@vesper-s/website",
+    "dev:web": "turbo run dev --filter=@vesper-s/web",
+    "dev:api": "turbo run dev --filter=@vesper-s/api",
+    "dev:mobile": "turbo run dev --filter=@vesper-s/mobile",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "verify:routes": "node scripts/verify-routes.mjs",
+    "clean": "turbo run clean"
+  },
+  "devDependencies": {
+    "prettier": "3.10.1",
+    "turbo": "2.11.13",
+    "typescript": "6.0.3"
+  }
+}

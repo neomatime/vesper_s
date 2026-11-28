@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "display": "VESPER S React component library (compiled ESM)",
+  "extends": "./library.json",
+  "compilerOptions": {
+    "jsx": "react-jsx"
+  }
+}

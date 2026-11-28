@@ -1,0 +1,3 @@
+{
+  "extends": "@vesper-s/config/tsconfig/react-library.json"
+}

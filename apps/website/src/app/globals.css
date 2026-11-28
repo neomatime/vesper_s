@@ -1,0 +1,60 @@
+@import 'tailwindcss';
+@import '@vesper-s/design-tokens/theme.css';
+
+/* Generate utilities for class names used inside the shared web UI package. */
+@source '../../../../packages/ui-web/src';
+
+@theme {
+  /* Figtree (loaded via next/font) leads the token font stack on the website. */
+  --font-sans: var(--font-figtree), Inter, 'Helvetica Neue', Arial, system-ui, sans-serif;
+  --color-forest: #063d23;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: var(--font-weight-heading);
+    letter-spacing: -0.015em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 2px;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility diagonal-right {
+  /* Restrained emerald wedge used on the right edge of hero imagery. */
+  clip-path: polygon(86% 0, 100% 0, 100% 100%, 46% 100%);
+}
+
+@utility eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-brand-700);
+}
