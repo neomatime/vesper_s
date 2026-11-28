@@ -1,21 +1,23 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Notice } from '@/components/ui/notice';
 
 export const metadata: Metadata = { title: 'Verify your email' };
 
 export default function VerifyEmailPage() {
   return (
-    <div className="flex flex-col gap-6">
-      <h1 className="text-4xl text-text">Check your inbox</h1>
-      <p className="text-text-muted">
-        We sent a verification link to your work email. Open it to activate your organisation and
-        continue to setup.
+    <div className="flex flex-col gap-5 text-center">
+      <p className="text-[0.95rem] leading-relaxed text-charcoal-700">
+        We send a verification link to your work email when you create an account. Open it to
+        activate your organisation and continue to setup.
       </p>
-      <Notice>Email verification is not connected yet — this page is a scaffold.</Notice>
-      <Link href="/organisation" className="text-sm text-brand-700 hover:underline">
-        Continue to organisation setup
-      </Link>
+      <p className="rounded-md border border-border bg-mineral-50 px-4 py-3 text-sm text-charcoal-700">
+        Email verification isn’t connected yet, so no email has been sent.
+      </p>
+      <p className="text-[0.95rem] text-charcoal-700">
+        <Link href="/sign-in" className="font-medium text-brand-700 hover:underline">
+          Back to sign in
+        </Link>
+      </p>
     </div>
   );
 }

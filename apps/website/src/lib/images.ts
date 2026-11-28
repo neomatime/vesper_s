@@ -3,7 +3,6 @@
  * placeholders. Sources: approved VESPER S artwork in /public/assets (repository root),
  * converted by apps/website/scripts/prepare-images.mjs.
  */
-import authWorkerPortrait from '../../public/images/auth-worker-portrait.webp';
 import ctaEmeraldRock from '../../public/images/cta-emerald-rock.webp';
 import heroWorkerTruck from '../../public/images/hero-worker-truck.webp';
 import mockupLaptopOverview from '../../public/images/mockup-laptop-overview.webp';
@@ -37,10 +36,6 @@ export const images = {
   workerTruckWide: {
     src: workerTruckWide,
     alt: 'Mining service technician looking across an open-pit mine as a haul truck passes',
-  },
-  authWorkerPortrait: {
-    src: authWorkerPortrait,
-    alt: 'Mining technician in protective gear at an open-pit mine',
   },
   truckDustDiagonal: {
     src: truckDustDiagonal,

@@ -13,8 +13,6 @@ const websiteRoutes = [
   '/pricing',
   '/customers',
   '/resources',
-  '/sign-in',
-  '/sign-up',
   '/demo',
   '/legal/terms',
   '/legal/privacy',
@@ -55,6 +53,13 @@ const checks = [
   ...websiteRoutes.map((path) => ({ url: website + path, expect: 200 })),
   ...webRoutes.map((path) => ({ url: web + path, expect: 200 })),
   { url: `${web}/`, expect: 307, redirect: 'manual' },
+  // Sign in and account creation live in the web app; the website redirects old links there.
+  ...['/sign-in', '/sign-up'].map((path) => ({
+    url: website + path,
+    expect: 307,
+    redirect: 'manual',
+    location: web + path,
+  })),
   { url: `${api}/api/v1/health`, expect: 200, json: (body) => body.status === 'ok' },
 ];
 
@@ -64,6 +69,7 @@ for (const check of checks) {
     const response = await fetch(check.url, { redirect: check.redirect ?? 'follow' });
     let ok = response.status === check.expect;
     if (ok && check.json) ok = check.json(await response.json());
+    if (ok && check.location) ok = response.headers.get('location') === check.location;
     if (!ok) failures += 1;
     console.log(`${ok ? 'PASS' : 'FAIL'}  ${response.status}  ${check.url}`);
   } catch (error) {

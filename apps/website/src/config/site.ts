@@ -30,8 +30,9 @@ export const routes = {
   pricing: '/pricing',
   customers: '/customers',
   resources: '/resources',
-  signIn: '/sign-in',
-  signUp: '/sign-up',
+  /** Sign in and account creation live in the web application. */
+  signIn: `${siteConfig.webAppUrl}/sign-in`,
+  signUp: `${siteConfig.webAppUrl}/sign-up`,
   demo: '/demo',
   terms: '/legal/terms',
   privacy: '/legal/privacy',

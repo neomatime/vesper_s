@@ -4,7 +4,7 @@ import { emailSchema } from '@vesper-s/validation';
 import { ArrowRight, CalendarDays, Mail } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { siteConfig } from '@/config/site';
-import { FormStatus } from '../auth/FormField';
+import { FormStatus } from './FormField';
 import { buttonClasses } from './ButtonLink';
 
 /**
